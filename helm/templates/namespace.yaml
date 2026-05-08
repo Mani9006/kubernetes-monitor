@@ -1,0 +1,12 @@
+{{/* Create namespace if enabled */}}
+{{- if .Values.global.namespace }}
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ .Values.global.namespace }}
+  labels:
+    {{- include "k8s-monitor.labels" . | nindent 4 }}
+    app.kubernetes.io/component: monitoring
+  annotations:
+    description: "Kubernetes Cluster Monitor stack"
+{{- end }}

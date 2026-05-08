@@ -1,0 +1,16 @@
+# Persistent Volume Claim for Grafana
+# Stores the Grafana SQLite database, sessions, and user preferences.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: grafana-storage
+  namespace: k8s-monitor
+  labels:
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/component: visualization
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi

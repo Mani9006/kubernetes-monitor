@@ -1,0 +1,27 @@
+# Prometheus Service
+# Exposes the Prometheus UI and API on port 9090 within the cluster.
+# Access via kubectl port-forward or from Grafana datasource.
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: k8s-monitor
+  labels:
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/component: monitoring
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9090"
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: prometheus
+  ports:
+    - name: http
+      port: 9090
+      targetPort: http
+      protocol: TCP
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800

@@ -1,0 +1,61 @@
+# =============================================================================
+# Development Environment Overrides
+# =============================================================================
+# Lightweight configuration for local development with kind/minikube.
+# Uses lower resource limits and smaller persistence.
+# =============================================================================
+
+global:
+  namespace: k8s-monitor-dev
+
+prometheus:
+  resources:
+    requests:
+      memory: 256Mi
+      cpu: 100m
+    limits:
+      memory: 512Mi
+      cpu: 200m
+  
+  persistence:
+    enabled: false  # Use emptyDir for dev
+    size: 2Gi
+
+  retention:
+    time: 3d
+    size: 1GB
+
+grafana:
+  admin:
+    password: devpassword
+
+  resources:
+    requests:
+      memory: 64Mi
+      cpu: 50m
+    limits:
+      memory: 256Mi
+      cpu: 100m
+
+  persistence:
+    enabled: false
+
+alertmanager:
+  resources:
+    requests:
+      memory: 32Mi
+      cpu: 25m
+    limits:
+      memory: 128Mi
+      cpu: 100m
+
+exporter:
+  replicas: 1
+
+  resources:
+    requests:
+      memory: 32Mi
+      cpu: 25m
+    limits:
+      memory: 128Mi
+      cpu: 100m

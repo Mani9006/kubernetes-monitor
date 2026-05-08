@@ -1,0 +1,55 @@
+# Grafana Configuration ConfigMaps
+# Includes datasource provisioning, dashboard provider, and pre-loaded dashboards.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-datasource
+  namespace: k8s-monitor
+  labels:
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/component: datasource-config
+data:
+  datasources.yml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus:9090
+        isDefault: true
+        editable: false
+        jsonData:
+          timeInterval: "15s"
+          httpMethod: POST
+          manageAlerts: true
+          prometheusType: Prometheus
+          cacheLevel: 'High'
+          incrementalQuerying: true
+          alertmanagerUid: "prometheus-alertmanager"
+
+---
+# Dashboard provider configuration - tells Grafana where to find dashboards
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-provider
+  namespace: k8s-monitor
+  labels:
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/component: dashboard-config
+data:
+  dashboards.yml: |
+    apiVersion: 1
+    providers:
+      - name: 'default'
+        orgId: 1
+        folder: ''
+        folderUid: ''
+        type: file
+        disableDeletion: false
+        editable: true
+        updateIntervalSeconds: 10
+        allowUiUpdates: true
+        options:
+          path: /var/lib/grafana/dashboards
+          foldersFromFilesStructure: false

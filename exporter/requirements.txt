@@ -1,0 +1,11 @@
+# K8s Monitor Custom Exporter Dependencies
+# Pin versions for reproducible builds
+
+# Prometheus client library for metric instrumentation
+prometheus-client==0.19.0
+
+# Development and testing dependencies (not included in Docker image)
+# pytest==7.4.3
+# pytest-cov==4.1.0
+# mypy==1.7.1
+# flake8==6.1.0

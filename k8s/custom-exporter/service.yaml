@@ -1,0 +1,26 @@
+# Custom Exporter Service
+# ClusterIP service that exposes the custom exporter metrics endpoint.
+# Prometheus discovers this service via the kubernetes_sd_configs.
+apiVersion: v1
+kind: Service
+metadata:
+  name: custom-exporter
+  namespace: k8s-monitor
+  labels:
+    app.kubernetes.io/name: custom-exporter
+    app.kubernetes.io/component: metrics-exporter
+  annotations:
+    # Explicit scraping annotation for service discovery
+    prometheus.io/scrape: "true"
+    prometheus.io/path: "/metrics"
+    prometheus.io/port: "8080"
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: custom-exporter
+  ports:
+    - name: metrics
+      port: 8080
+      targetPort: metrics
+      protocol: TCP
+  sessionAffinity: None

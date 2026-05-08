@@ -1,0 +1,27 @@
+apiVersion: v2
+name: k8s-monitor
+description: |
+  A complete Kubernetes monitoring stack with Prometheus, Grafana,
+  AlertManager, and a custom Python metrics exporter.
+  Includes pre-configured dashboards, alert rules, and service discovery.
+type: application
+version: 1.0.0
+appVersion: "2.47.0"
+kubeVersion: ">=1.24.0-0"
+keywords:
+  - monitoring
+  - prometheus
+  - grafana
+  - alertmanager
+  - kubernetes
+  - observability
+home: https://github.com/your-org/k8s-monitor
+sources:
+  - https://github.com/your-org/k8s-monitor
+maintainers:
+  - name: DevOps Team
+    email: devops@example.com
+dependencies: []
+annotations:
+  category: Monitoring
+  licenses: MIT

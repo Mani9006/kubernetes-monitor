@@ -1,0 +1,27 @@
+# AlertManager Service
+# Exposes AlertManager on port 9093 for Prometheus alert notifications
+# and the AlertManager UI for alert management.
+apiVersion: v1
+kind: Service
+metadata:
+  name: alertmanager
+  namespace: k8s-monitor
+  labels:
+    app.kubernetes.io/name: alertmanager
+    app.kubernetes.io/component: alerting
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9093"
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: alertmanager
+  ports:
+    - name: http
+      port: 9093
+      targetPort: http
+      protocol: TCP
+    - name: cluster
+      port: 9094
+      targetPort: cluster
+      protocol: TCP

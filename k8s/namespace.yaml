@@ -1,0 +1,13 @@
+# Namespace for the K8s Cluster Monitor stack
+# All monitoring components are deployed into this dedicated namespace
+# to provide isolation from application workloads.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-monitor
+  labels:
+    app.kubernetes.io/name: k8s-monitor
+    app.kubernetes.io/component: monitoring
+    app.kubernetes.io/managed-by: kubectl
+  annotations:
+    description: "Namespace for Kubernetes Cluster Monitor (Prometheus + Grafana + AlertManager)"

@@ -1,0 +1,27 @@
+# ServiceMonitor (Prometheus Operator style)
+# Alternative to annotation-based discovery. Use this if you have
+# the Prometheus Operator installed in your cluster.
+# This is provided as an optional addition to the annotation-based approach.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: custom-exporter
+  namespace: k8s-monitor
+  labels:
+    app.kubernetes.io/name: custom-exporter
+    app.kubernetes.io/component: metrics-exporter
+    # Selector label for Prometheus Operator to pick up this ServiceMonitor
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: custom-exporter
+  namespaceSelector:
+    matchNames:
+      - k8s-monitor
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s
+      honorLabels: false

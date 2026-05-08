@@ -1,0 +1,19 @@
+# Persistent Volume Claim for Prometheus TSDB storage
+# Stores time-series data for the retention period (15 days default).
+# Ensure your cluster has a default StorageClass configured.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prometheus-storage
+  namespace: k8s-monitor
+  labels:
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/component: monitoring
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  # Use default StorageClass; specify explicitly if needed
+  # storageClassName: standard

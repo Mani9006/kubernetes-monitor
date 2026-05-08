@@ -1,0 +1,72 @@
+# RBAC Configuration for Prometheus
+# Prometheus requires cluster-level read access to discover scrape targets
+# and read pod/node/service metadata. This follows the principle of least privilege.
+
+---
+# ServiceAccount for Prometheus
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prometheus
+  namespace: k8s-monitor
+  labels:
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/component: monitoring
+
+---
+# ClusterRole with minimal read-only permissions for service discovery
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: prometheus
+  labels:
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/component: monitoring
+rules:
+  # Core API group - nodes, services, endpoints, pods
+  - apiGroups: [""]
+    resources:
+      - nodes
+      - nodes/proxy
+      - services
+      - endpoints
+      - pods
+    verbs:
+      - get
+      - list
+      - watch
+  # Metrics server access
+  - apiGroups: [""]
+    resources:
+      - nodes/metrics
+    verbs:
+      - get
+  # API group discovery (required for Prometheus Kubernetes SD)
+  - nonResourceURLs: ["/metrics"]
+    verbs:
+      - get
+  # Metrics.k8s.io API group for HPA/resource metrics
+  - apiGroups: ["metrics.k8s.io"]
+    resources:
+      - "*"
+    verbs:
+      - get
+      - list
+
+---
+# ClusterRoleBinding to attach the ClusterRole to the ServiceAccount
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: prometheus
+  labels:
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/component: monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: prometheus
+subjects:
+  - kind: ServiceAccount
+    name: prometheus
+    namespace: k8s-monitor
