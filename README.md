@@ -667,3 +667,39 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [AlertManager](https://prometheus.io/docs/alerting/latest/alertmanager/) - Alert management
 - [prometheus-client](https://github.com/prometheus/client_python) - Python metrics library
 - [Kubernetes](https://kubernetes.io/) - Container orchestration platform
+
+---
+
+<!-- showcase:start -->
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Cluster[K8s Cluster] --> Exporter[Custom Exporter]
+    Exporter --> Prom[Prometheus]
+    Prom --> Grafana[Grafana Dashboards]
+    Prom --> Alert[Alertmanager]
+    Helm[Helm Chart] -. installs .-> Exporter
+    Helm -. installs .-> Prom
+    Helm -. installs .-> Grafana
+```
+
+## Test Results
+
+![Test results](docs/test_results.png)
+
+_This project is configuration-focused (Terraform / Kubernetes manifests / Docker Compose / PWA). Validation runs via the project's native tooling rather than a unit-test suite._
+
+## References & Further Reading
+
+- Burns et al. (2016). *Borg, Omega, and Kubernetes.* ACM Queue 14(1). [↗](https://queue.acm.org/detail.cfm?id=2898444)
+- Prometheus Documentation. *Prometheus Best Practices.* [↗](https://prometheus.io/docs/practices/)
+
+## Author
+
+**Manikanta Reddy Mandadhi** — Senior Data Scientist (RAG / Agentic AI)
+
+GitHub: [@Mani9006](https://github.com/Mani9006/kubernetes-monitor) · LinkedIn: [reddy1999](https://www.linkedin.com/in/reddy1999) · Portfolio: [manikantabio.com](https://www.manikantabio.com)
+
+<!-- showcase:end -->

@@ -1,0 +1,8 @@
+flowchart LR
+    Cluster[K8s Cluster] --> Exporter[Custom Exporter]
+    Exporter --> Prom[Prometheus]
+    Prom --> Grafana[Grafana Dashboards]
+    Prom --> Alert[Alertmanager]
+    Helm[Helm Chart] -. installs .-> Exporter
+    Helm -. installs .-> Prom
+    Helm -. installs .-> Grafana
